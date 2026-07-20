@@ -1,7 +1,7 @@
  displayCMapHelp;h
- 'h'⎕WC'Form' 'Mandelbrot Color Map Help'('size' 480 640)('coord' 'pixel')
- 'h.t'⎕WC'text'(5 1↓⎕CR'displayCMapHelp')(20 20)
- ⎕DQ'h'
+ 'h'eWC'Form' 'Mandelbrot Color Map Help'('size' 480 640)('coord' 'pixel')
+ 'h.t'eWC'text'(5 1↓⎕CR'displayCMapHelp')(20 20)
+ eDQ'h'
  →0
 ⍝Mandelbrot Color Map Editor
 ⍝Brian Becker (2006)

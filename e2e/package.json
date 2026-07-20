@@ -1,0 +1,15 @@
+{
+  "name": "mandelbrot-ewc-e2e",
+  "version": "0.0.0",
+  "private": true,
+  "description": "End-to-end tests for the Mandelbrot Set Explorer running under EWC (ewc + ewc-client). Exercises the mechanically ⎕WC→eWC ported app in a real browser.",
+  "scripts": {
+    "test": "bash run.sh",
+    "pwtest": "playwright test",
+    "test:headed": "HEADED=1 bash run.sh -- --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^22.0.0"
+  }
+}

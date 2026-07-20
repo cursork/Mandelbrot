@@ -5,9 +5,9 @@
      :If 2=⍴⍴cmap ⋄ cmap←256⊥⍉⍣(3=⊢/⍴cmap)⊢cmap ⋄ :EndIf
      :If (≢cmap)≠l←rez ⋄ cmap←l⍴cmap ⋄ :EndIf
      :Trap 6
-         'b'⎕WC'bitmap'('keepbits' 1)('cbits'(cmap[set]))
+         'b'eWC'bitmap'('keepbits' 1)('cbits'(cmap[set]))
      :Else
          →0⊣⎕TKILL ⎕TID
      :EndTrap
-     'f.image'⎕WS('picture' 'b')
+     'f.image'eWS('picture' 'b')
  :EndIf

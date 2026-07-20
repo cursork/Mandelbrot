@@ -2,7 +2,7 @@
  (⎕IO ⎕FR ⎕PP)←0 1287 30
  init
 l1:draw ⍝ draw the set
-lp:z←⎕DQ'.' ⍝ wait for something to happen
+lp:z←eDQ'.' ⍝ wait for something to happen
  :If 0≠⎕NC'f'
      :Select ⊃z
      :Case 'f.bdraw' ⍝ user selected draw button (uses numbers entered into form)
@@ -19,7 +19,7 @@ lp:z←⎕DQ'.' ⍝ wait for something to happen
          right←left+4×(top-bottom)÷3
          updatestack top,bottom,left,right
          set←mandelbrotset ⍝ reset to original set
-         cmap←f.pal.p1024.State⊃cmapbase ⍝ reset to original colormap
+         cmap←(⊢f.pal.p1024.State)⊃cmapbase ⍝ reset to original colormap — ⊢ = 700⌶+⊃ NONCE workaround (fsup.c:302)
          →l1
      :Case 'f.prev'
          stackpos-←1
@@ -50,5 +50,5 @@ update:
  :EndIf
 exit:
  {}isolate.Reset''
- ⎕EX'f' 'set' 'cmap' 'Conga' 'b' 'cmaps' 'cmapbase' 'mandelbrotset'
+ eEX'f' 'set' 'cmap' 'Conga' 'b' 'cmaps' 'cmapbase' 'mandelbrotset'
  ⎕TKILL ⎕TNUMS~⎕TID

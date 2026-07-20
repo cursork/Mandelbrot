@@ -1,7 +1,7 @@
  r←title YesNo question;msg;prepend
  prepend←''
-loop:'msg'⎕WC'msgbox'title(prepend,question)'Query'('YES' 'NO')('event' 'msgbtn1' 1)('event' 'msgbtn2' 1)
- :Select 1⊃⎕DQ'msg'
+loop:'msg'eWC'msgbox'title(prepend,question)'Query'('YES' 'NO')('event' 'msgbtn1' 1)('event' 'msgbtn2' 1)
+ :Select 1⊃eDQ'msg'
  :Case 'MsgBtn1'
      r←1
  :Case 'MsgBtn2'

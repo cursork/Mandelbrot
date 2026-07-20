@@ -2,4 +2,4 @@
  f.cb.Active←1
  f.cb.CurrentColor←256 256 256⊤cmap[set[⊂yx]]
  f.cb.Data←yx
- 1 ⎕NQ f.cb 'GotFocus'
+ 1 eNQ f.cb 'GotFocus'

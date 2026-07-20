@@ -16,6 +16,6 @@
      updateset top bottom left right
      draw
  :Else
-     'f.rect'⎕WS('event' 'mouseup' 'drawrect')('event' 'mousemove' 'updaterect'yx)
-     'f.rect2'⎕WC'rect'(offset+yx)(0 0)('fcol'(255 255 255))
+     'f.rect'eWS('event' 'mouseup' 'drawrect')('event' 'mousemove' 'updaterect'yx)
+     'f.rect2'eWC'rect'(offset+yx)(0 0)('fcol'(255 255 255))
  :EndIf

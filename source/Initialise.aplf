@@ -1,0 +1,4 @@
+ Initialise conn
+⍝ Called by EWC (as a thread) when a browser connects. Runs the ported Mandelbrot
+⍝ worker unchanged: init → draw → eDQ event loop.
+ mandelbrot

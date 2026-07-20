@@ -5,5 +5,5 @@
      row←r
  :EndIf
  fromto←2↑1↓fromto,row
- 'c.cb'⎕WS('CurrentColor'(256 256 256⊤cmap[row]))('visible' 1)
- ⎕NQ'c.cb' 'GotFocus'
+ 'c.cb'eWS('CurrentColor'(256 256 256⊤cmap[row]))('visible' 1)
+ eNQ'c.cb' 'GotFocus'

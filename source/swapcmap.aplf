@@ -1,5 +1,5 @@
  swapcmap ctl
  cmaps[~f.pal.p1024.State]←⊂cmap
- cmap←f.pal.p1024.State⊃cmaps
+ cmap←(⊢f.pal.p1024.State)⊃cmaps  ⍝ ⊢ = 700⌶+⊃ NONCE workaround (fsup.c:302, filed)
  updateset top,bottom,left,right
  draw

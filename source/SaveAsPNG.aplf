@@ -1,11 +1,11 @@
  SaveAsPNG;fb;r;png;dir;file;tn
- 'fb'⎕WC'filebox' 'Save as PNG' 'My Documents'('filters'(⊂'*.png' 'All PNG files'))('filemode' 'write')
- 'fb'⎕WS('event' 'fileboxok' 1)('event' 'fileboxcancel' 1)
- r←⎕DQ'fb'
+ 'fb'eWC'filebox' 'Save as PNG' 'My Documents'('filters'(⊂'*.png' 'All PNG files'))('filemode' 'write')
+ 'fb'eWS('event' 'fileboxok' 1)('event' 'fileboxcancel' 1)
+ r←eDQ'fb'
  :Select ⊃1↓r
  :Case 'FileBoxOK'
      png←b.MakePNG
-     file dir←'fb'⎕WG'file' 'directory'
+     file dir←'fb'eWG'file' 'directory'
      file←(∧\file≠'.')/file
      (dir,file,'.png')⎕NCREATE tn←¯1+⌊/0,⎕NNUMS
      png ⎕NAPPEND tn
