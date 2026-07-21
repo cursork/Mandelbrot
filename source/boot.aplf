@@ -1,13 +1,15 @@
- boot
-⍝ EWC Browser-mode harness (NOT part of the original app). EWC only delivers UI to
-⍝ a connected client, so the app's UI is built by Initialise (called by EWC's
-⍝ Handler on connect). boot starts the server and keeps the process alive; the
-⍝ Listen thread dispatches the connection.
+ boot(ewcClientFolder port)
+
+ ⍝ Convenience for now...
  EWC←#.EWC
- EWC.PORT←22322
+ EWC.PORT←port
  EWC.SHOWDEVTOOLS←0
- EWC.JSClientFolder←'/Users/nk/dev/ewc-client-mand/dist/'
+ EWC.JSClientFolder←ewcClientFolder
  'e'EWC.Init'Browser'
+ EWC.LOGMODES←''
+ ⎕←'EWC set to not log'
+ ⎕←'  - use EWC.LOGMODES←⎕A to enable all'
+ ⎕←'  = use EWC.LOGFILE to print to a file instead of the session'
  EWC.NOIDQ←0
  'isolate'⎕CY'isolate' ⍝ compute lib — the app's Run does this; the harness replaces Run
  ⎕←'Mandelbrot/EWC server ready on port ',⍕EWC.PORT
