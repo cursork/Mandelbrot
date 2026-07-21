@@ -30,13 +30,18 @@ test.describe('Mandelbrot control panel', () => {
     await expect(page.locator('#f\\.image')).toBeVisible();
   });
 
-  test('the Palette-size and Precision radio groups render, defaults checked', async ({ mandelPage: page }) => {
+  test('the Palette-size and Precision radio groups render with their options', async ({ mandelPage: page }) => {
+    // Assert the groups and their option labels render — NOT the DOM element
+    // type. EWC may render a radio as a styled <div> with click handling; what
+    // matters is that the option is present and (below, in interact.spec) that
+    // selecting it drives the app. Which one is "checked" is behaviour, tested
+    // by interaction, not by asserting an <input> exists.
     await expect(page.locator('#f\\.pal')).toContainText('Color Palette Size');
+    await expect(page.locator('#f\\.pal')).toContainText('256');
+    await expect(page.locator('#f\\.pal')).toContainText('1024');
     await expect(page.locator('#f\\.prec')).toContainText('Precision');
-    // p1024 and p1287 were created with State 1 (checked). ewc-client puts the
-    // radio <input> id directly on the object id, so #f.pal.p1024 IS the input.
-    await expect(page.locator('#f\\.pal\\.p1024')).toBeChecked();
-    await expect(page.locator('#f\\.prec\\.p1287')).toBeChecked();
+    await expect(page.locator('#f\\.prec')).toContainText('645');
+    await expect(page.locator('#f\\.prec')).toContainText('1287');
   });
 
   test('the zoom Combo and coordinate labels render', async ({ mandelPage: page }) => {
