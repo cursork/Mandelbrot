@@ -3,18 +3,18 @@
 # specs against it, tear down. Only ever touches ITS OWN port/process — never a
 # broad `pkill dyalog`, so a manual session on another port survives.
 #
-#   EWC_SRC  path to the ewc APL source (default: the mandelbrot worktree).
+#   EWC_SRC  path to the EWC APL source (default: EWC/ in the ewc monorepo).
 #   PORT     port to serve on (default 22322; 2nd of mb.boot's (client port) pair).
-#   CLIENT   built ewc-client dist folder (EWC.JSClientFolder; 1st of the pair).
+#   CLIENT   built client dist folder, client/dist/ in the monorepo (EWC.JSClientFolder).
 #
 # Extra args pass through to `playwright test` (e.g. a spec path, --headed).
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"      # e2e/
 APP="$(cd "$HERE/.." && pwd)/source"                      # ../source (ported app)
-EWC_SRC="${EWC_SRC:-/Users/nk/dev/ewc-mand/EWC}"
+EWC_SRC="${EWC_SRC:-$HOME/dev/ewc/EWC}"
 PORT="${PORT:-22322}"
-CLIENT="${CLIENT:-/Users/nk/dev/ewc-client-mand/dist/}"
+CLIENT="${CLIENT:-$HOME/dev/ewc/client/dist/}"
 BL="$HERE/backend.log"
 
 # Kill a process AND all descendants (gritt -> sh -> dyalog -> isolate workers),
