@@ -27,7 +27,9 @@ test.describe('Mandelbrot control panel', () => {
   });
 
   test('the image element is present', async ({ mandelPage: page }) => {
-    await expect(page.locator('#f\\.image')).toBeVisible();
+    // #f.image is a zero-size positioned wrapper (the canvas inside carries the
+    // box, asserted in gaps.spec) — presence, not visibility, is the contract
+    await expect(page.locator('#f\\.image')).toBeAttached();
   });
 
   test('the Palette-size and Precision radio groups render with their options', async ({ mandelPage: page }) => {
